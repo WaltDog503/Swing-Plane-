@@ -1,0 +1,6 @@
+{
+  "name": "SwingPlane",
+  "description": "Golf swing video analyzer with precision plane lines, angle protractors, frame-by-frame scrubbing, and saved coaching sessions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

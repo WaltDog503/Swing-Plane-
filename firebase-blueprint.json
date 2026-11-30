@@ -1,0 +1,215 @@
+{
+  "entities": {
+    "SwingSessionDoc": {
+      "title": "SwingSessionDoc",
+      "description": "A user's golf swing analysis session with club metadata, coaching notes, drawn analytical lines, and keyframe bookmarks.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid."
+        },
+        "title": {
+          "type": "string",
+          "description": "Display title of the golf swing session (1-120 chars)."
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": ["VIDEO_FILE", "PRACTICE_DTL", "PRACTICE_FACE_ON"],
+          "description": "Origin of the swing video or practice model."
+        },
+        "localVideoPath": {
+          "type": "string",
+          "description": "Optional device-local file path for an imported or recorded swing video."
+        },
+        "cameraAngle": {
+          "type": "string",
+          "enum": ["DOWN_THE_LINE", "FACE_ON"],
+          "description": "Camera angle used to film the swing."
+        },
+        "club": {
+          "type": "string",
+          "enum": ["DRIVER", "WOOD_3", "HYBRID", "IRON_5", "IRON_7", "IRON_9", "PITCHING_WEDGE", "SAND_WEDGE", "PUTTER"],
+          "description": "Golf club used in the swing."
+        },
+        "durationMs": {
+          "type": "integer",
+          "description": "Duration of the swing clip in milliseconds."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Coaching notes for this swing session (0-1000 chars)."
+        },
+        "annotations": {
+          "type": "array",
+          "description": "List of analytical drawing maps (lines, angles, circles, boxes, plumb lines, freehand paths), bounded to 80 items."
+        },
+        "bookmarks": {
+          "type": "array",
+          "description": "List of swing checkpoint markers (P1-P10), bounded to 20 items."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp; clients must submit FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp; clients must submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "sourceType",
+        "cameraAngle",
+        "club",
+        "durationMs",
+        "notes",
+        "annotations",
+        "bookmarks",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PracticeSpotDoc": {
+      "title": "PracticeSpotDoc",
+      "description": "A user's saved golf course or driving range location pinned on the map.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the golf course or driving range (1-100 chars)."
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Latitude coordinate (-90 to 90)."
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Longitude coordinate (-180 to 180)."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Practice bay or lighting notes (0-400 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp; clients must submit FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp; clients must submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "latitude",
+        "longitude",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RangeShotDoc": {
+      "title": "RangeShotDoc",
+      "description": "A GPS-tracked golf shot logged on the driving range or course with tee/landing coordinates, yardage, and dispersion.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid."
+        },
+        "club": {
+          "type": "string",
+          "enum": ["DRIVER", "WOOD_3", "HYBRID", "IRON_5", "IRON_7", "IRON_9", "PITCHING_WEDGE", "SAND_WEDGE", "PUTTER"],
+          "description": "Golf club used for this shot."
+        },
+        "distanceYards": {
+          "type": "number",
+          "description": "Measured geodesic distance in yards (1-450)."
+        },
+        "offlineYards": {
+          "type": "number",
+          "description": "Lateral dispersion in yards from target line (-200 left to +200 right)."
+        },
+        "teeLat": {
+          "type": "number",
+          "description": "Tee/bay GPS latitude (-90 to 90)."
+        },
+        "teeLng": {
+          "type": "number",
+          "description": "Tee/bay GPS longitude (-180 to 180)."
+        },
+        "landingLat": {
+          "type": "number",
+          "description": "Landing spot latitude (-90 to 90)."
+        },
+        "landingLng": {
+          "type": "number",
+          "description": "Landing spot longitude (-180 to 180)."
+        },
+        "gpsAccuracyMeters": {
+          "type": "number",
+          "description": "Reported GPS horizontal accuracy in meters (0-500)."
+        },
+        "trackingMethod": {
+          "type": "string",
+          "enum": ["GPS_WALK", "GPS_MAP_PIN"],
+          "description": "Method used to measure shot landing position."
+        },
+        "shotShape": {
+          "type": "string",
+          "enum": ["STRAIGHT", "DRAW", "FADE", "PULL", "PUSH"],
+          "description": "Observed ball flight shape."
+        },
+        "rangeName": {
+          "type": "string",
+          "description": "Optional driving range or course name (0-100 chars)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp; clients must submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "club",
+        "distanceYards",
+        "offlineYards",
+        "teeLat",
+        "teeLng",
+        "landingLat",
+        "landingLng",
+        "gpsAccuracyMeters",
+        "trackingMethod",
+        "shotShape",
+        "rangeName",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/swings/{swingId}": {
+      "schema": { "$ref": "#/entities/SwingSessionDoc" },
+      "description": "Per-user golf swing analysis sessions, annotations, and bookmarks."
+    },
+    "/users/{userId}/ranges/{rangeId}": {
+      "schema": { "$ref": "#/entities/PracticeSpotDoc" },
+      "description": "Per-user saved golf courses and driving ranges for the map."
+    },
+    "/users/{userId}/shots/{shotId}": {
+      "schema": { "$ref": "#/entities/RangeShotDoc" },
+      "description": "Per-user GPS-tracked driving range shots and dispersion telemetry."
+    }
+  }
+}
